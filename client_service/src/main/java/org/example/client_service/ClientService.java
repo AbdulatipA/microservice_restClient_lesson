@@ -24,35 +24,4 @@ public class ClientService {
                         .body(ShipDTO.class)
      );
    }
-
-
-   public ResponseEntity<ShipDTO> getShip(Long id) {
-       return ResponseEntity.ok(
-               restClient
-                       .get()
-                       .uri("/ships/{id}", id)
-                       .retrieve()
-                       .body(ShipDTO.class)
-       );
-   }
-
-
-    public ResponseEntity<List<ShipDTO>> getAllShips() {
-        List<ShipDTO> ships = restClient
-                .get()
-                .uri("/ships")
-                .retrieve()
-                .body(new ParameterizedTypeReference<>() {});
-
-        return ResponseEntity.ok(ships);
-    }
-
-
-    public ResponseEntity<Void> deleteShip(Long id) {
-       return restClient
-                       .delete()
-                       .uri("/ships/{id}", id)
-                       .retrieve()
-                       .toBodilessEntity();
-    }
 }
